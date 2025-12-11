@@ -1,0 +1,192 @@
+{% extends 'base.html' %}
+{% block conteudo %}
+
+<div class="inicio">
+    <div class="coluna-esq">
+        <div class="inf">
+            
+        </div>
+    </div>
+    <div class="centro">
+        {% if 'user' in session %}
+        <div class="form-post">
+            <form action="{{ '/editarpost/'+post.idpost|string if post else '/novopost' }}" method="POST">
+                <img src="../static/uploads/{{session['foto']}}" class="foto_usuario">
+                <p>Olá, {{session['user'] }}! O que gostaria de postar hoje?</p>
+                
+                
+                <input type="text" name="titulo" placeholder="Digite o titulo:" value="{{ post.titulo if post else '' }}" required >
+                <textarea name="conteudo" placeholder="Escreva aqui sobre ele:"  required>{{ post.conteudo if post else '' }}</textarea>
+                <button type="submit">{{'Salvar alteração' if post else 'Postar'}}</button>
+            </form>
+            {% with msg = get_flashed_messages()|first %}
+            {% if msg %}
+            <p class="mensagem">{{msg}}</p>
+            {% endif %}
+            {% endwith %}
+        </div>
+        {% endif %}
+    <div class="feed">
+        {% if not postagens%}
+        <p>Ainda não temos posts! Volte mais tarde</p>
+        {% else %}
+        {% for post in postagens %}
+        <div class="post">
+            <div class="post-header">
+                <a href="/usuario/{{ post.idusuario }}">
+                    <img src="../static/uploads/{{ post.foto }}" class="foto-user">
+                </a>
+                <p>
+                    <a href="/usuario/{{ post.idusuario }}" class="user-link">
+                        {{ post.user }}
+                    </a>
+                    disse:
+                </p>
+                <p class="data" >{{ post.datapost.strftime("%d/%m/%y às %H:%M") }}</p>
+            </div>
+            <div class="post-content">
+                <h2>{{ post.titulo }}</h2>
+                <p>{{ post.conteudo }}</p>
+                
+            </div>
+            
+            <div class="post-actions">
+                <a href="/curtir/{{post.idpost}}" class="like-button">
+                    {% if post.liked %}
+                    ❤️ {% else %}
+                    🤍 {% endif %}
+                    {{ post.likes }}
+                    {% if post.likes == 1 %}
+                    Curtida
+                    {% else %}
+                    Curtidas
+                    {% endif %}
+                </a>
+            </div>
+            <div class="comments-section">
+                {% if 'user' in session %}
+                <div class="comment-form-main">
+                    <form action="/comentar" method="POST">
+                        <input type="hidden" name="idpost" value="{{ post.idpost }}">
+                        <input type="text" name="comentario" placeholder="Escreva seu comentário..." required>
+                        <button type="submit">Comentar</button>
+                    </form>
+                </div>
+                {% endif %}
+
+                <div class="comment-list">
+                    {% for comentario in post.comentarios %}
+                        
+                        <div class="comment-item comment-main" id="comment-{{ comentario.idcomentario }}">
+                            <div class="comment-header">
+                                <a href="/usuario/{{ comentario.idusuario }}">
+                                    <img src="../static/uploads/{{ comentario.foto }}" class="foto-comment">
+                                </a>
+                                <strong><a href="/usuario/{{ comentario.idusuario }}" class="user-link">{{ comentario.user }}</a></strong>
+                                <span class="data-comment">{{ comentario.datacomentario.strftime("%d/%m/%y %H:%M") }}</span>
+                                
+                                
+                            </div>
+                            
+                            {% if comentario_editar and comentario_editar.idcomentario == comentario.idcomentario %}
+                            <div class="comment-edit-form-inline">
+                                <form action="/editarcomentario/{{comentario.idcomentario}}" method="POST">
+                                    <textarea name="comentario" required>{{ comentario_editar.comentario }}</textarea>
+                                    <div>
+                                        <button type="submit">Salvar Edição</button>
+                                        <a href="/" class="cancel-edit-btn">Cancelar</a>
+                                    </div>
+                                </form>
+                            </div>
+                            {% else %}
+                            <p class="comment-body">{{ comentario.comentario }}</p>
+                            {% endif %}
+                            {% if comentario.idusuario == session.get('idusuario') or 'admin' in session %}
+                                <div class="post-button">
+                                    {% if comentario.idusuario == session.get('idusuario') %}
+                                    <a href="/editarcomentario/{{comentario.idcomentario}}" class="edit-comment-btn" title="Editar">🖊</a>
+                                    {% endif %}
+                                    <a href="/excluircomentario/{{comentario.idcomentario}}" onclick="return confirm('Confirma a exclusão deste comentário?')" class="delete-comment-btn" title="Excluir">✖</a>
+                                </div>
+                                {% endif %}
+                            {% if 'user' in session %}
+                            <div class="reply-link">
+                                <a href="#reply-form-{{ comentario.idcomentario }}" onclick="
+                                    var form = document.getElementById('reply-form-{{ comentario.idcomentario }}');
+                                    form.style.display = (form.style.display === 'none' || form.style.display === '') ? 'flex' : 'none';
+                                    return false; /* Evita o salto da página */
+                                ">Responder</a>
+                            </div>
+                            {% endif %}
+                        </div>
+
+                        
+                        {% for resposta in comentario.respostas %}
+                            <div class="comment-item comment-reply" id="comment-{{ resposta.idcomentario }}">
+                                <div class="comment-header">
+                                    <a href="/usuario/{{ resposta.idusuario }}">
+                                        <img src="../static/uploads/{{ resposta.foto }}" class="foto-comment">
+                                    </a>
+                                    <strong><a href="/usuario/{{ resposta.idusuario }}" class="user-link">{{ resposta.user }}</a></strong>
+                                    <span class="data-comment">{{ resposta.datacomentario.strftime("%d/%m/%y %H:%M") }}</span>
+                                    
+                                    {% if resposta.idusuario == session.get('idusuario') or 'admin' in session %}
+                                    <div class="post-button">
+                                        {% if resposta.idusuario == session.get('idusuario') %}
+                                        <a href="/editarcomentario/{{resposta.idcomentario}}" class="edit-comment-btn" title="Editar">🖊</a>
+                                        {% endif %}
+                                        <a href="/excluircomentario/{{resposta.idcomentario}}" onclick="return confirm('Confirma a exclusão desta resposta?')" class="delete-comment-btn" title="Excluir">✖</a>
+                                    </div>
+                                    {% endif %}
+                                </div>
+                                
+                                {% if comentario_editar and comentario_editar.idcomentario == resposta.idcomentario %}
+                                <div class="comment-edit-form-inline">
+                                    <form action="/editarcomentario/{{resposta.idcomentario}}" method="POST">
+                                        <textarea name="comentario" required>{{ comentario_editar.comentario }}</textarea>
+                                        <div>
+                                            <button type="submit">Salvar Edição</button>
+                                            <a href="/" class="cancel-edit-btn">Cancelar</a>
+                                        </div>
+                                    </form>
+                                </div>
+                                {% else %}
+                                <p class="comment-body">{{ resposta.comentario }}</p>
+                                {% endif %}
+                                
+                            </div>
+                        {% endfor %}
+
+                        {% if 'user' in session %}
+                        <div id="reply-form-{{ comentario.idcomentario }}" class="comment-form-reply" style="display:none;">
+                            <form action="/comentar" method="POST">
+                                <input type="hidden" name="idpost" value="{{ post.idpost }}">
+                                <input type="hidden" name="idcomentario_pai" value="{{ comentario.idcomentario }}">
+                                <input type="text" name="comentario" placeholder="Responder a {{ comentario.user }}..." required>
+                                <button type="submit">Enviar</button>
+                            </form>
+                        </div>
+                        {% endif %}
+
+                    {% endfor %}
+                </div>
+            </div>
+            {% if post.idusuario == session.get('idusuario') or 'admin' in session %}
+            <div class="post-button">
+                {% if 'user' in session %}
+                <a href="/editarpost/{{post.idpost}}">🖊</a>
+                {% endif %}
+                <a href="/excluirpost/{{post.idpost}}" onclick="return confirm('Confirma a exclusão?')">✖</a>
+                
+            </div>
+            {% endif %}
+        </div>
+        {% endfor %} 
+        {% endif %}
+    </div>
+    </div><div class="coluna-dir">
+
+    </div>
+</div>
+
+ {% endblock %}

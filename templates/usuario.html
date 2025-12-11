@@ -1,0 +1,49 @@
+{% extends 'base.html' %}
+{% block conteudo %}
+
+<div class="perfil">
+    {% with messages = get_flashed_messages() %}
+        {% if messages %}
+            <div class="flashes-container">
+            {% for message in messages %}
+                <p class="mensagem">{{ message }}</p>
+            {% endfor %}
+            </div>
+        {% endif %}
+    {% endwith %}
+
+    <div class="perfil-header">
+        <img src="../static/uploads/{{ perfil.foto }}" class="foto-perfil">
+        <h2>{{ perfil.nome }}</h2>
+        <p>@{{ perfil.user }}</p>
+        <p class="data-membro">Membro desde: {{ perfil.datacadastro.strftime("%d/%m/%Y") }}</p>
+
+    </div>
+    
+    <div class="perfil-posts">
+        <h3>Postagens de {{ perfil.nome }} ({{ perfil.posts|length }})</h3>
+        
+        {% if perfil.posts %}
+            {% for post in perfil.posts %}
+            <div class="post-item">
+                <h4>{{ post.titulo }}</h4>
+                <p class="data-post">Postado em: {{ post.datapost.strftime("%d/%m/%y às %H:%M") }}</p>
+                <p>{{ post.conteudo[:200] }}{% if post.conteudo|length > 200 %}...{% endif %}</p>
+                
+               
+                
+                {% if post.idusuario == session.get('idusuario') or 'admin' in session %}
+                <div class="post-actions-inline">
+                    <a href="/editarpost/{{post.idpost}}" class="btn-editar">Editar Post</a>
+                    <a href="/excluirpost/{{post.idpost}}" onclick="return confirm('Confirma a exclusão desta postagem?')" class="btn-excluir">Excluir Post</a>
+                </div>
+                {% endif %}
+            </div>
+            {% endfor %}
+        {% else %}
+            <p>{{ perfil.nome }} ainda não fez nenhuma postagem.</p>
+        {% endif %}
+    </div>
+</div>
+
+{% endblock %}

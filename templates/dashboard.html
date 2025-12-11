@@ -1,0 +1,60 @@
+{% extends 'base.html' %}
+{% block conteudo %}
+
+<div id="dashboard">
+    <div id="dados">
+    <p>Total de usuários: {{ total_usuarios }}</p>
+    <p>Total de posts: {{ total_posts }}</p>
+   
+
+    </div>
+    <div id="info">
+        <div class="coluna-info">
+            <h3>usuarios</h3>
+            <table>
+                <tr>
+                    <th>Ações </th>
+                    <th>
+                    </th>
+                    <th>Nome</th>
+                    <th>User</th>
+                    <th>Senha</th>
+                    <th>Data de Cadastro</th>
+                    <th>Status</th>
+                </tr>
+            {%for user in usuarios%}
+                <tr {% if user.ativo == 0  %} style=" text-decoration: line-through;" {% endif %}>
+                    <td><a href="/usuario/excluir/{{user.idusuario}}">Excluir</a></td>
+                    <td>{{user.idusuario}}</td>
+                    <td>{{user.nome}}</td>
+                    <td>{{user.user}}</td>
+                    <td><a href="/usuario/reset/{{user.idusuario}}" onclick="return confirm('Confirma o reset da senha?')">
+                        <button>Resetar senha</button></a>
+                    </td>
+                    <td>{{user.datacadastro.strftime("%d/%m/%y")}}</td>
+                    <td>
+                        <a href="/usuario/status/{{user.idusuario}}"><button>{{"Banir" if user.ativo else "Reativar"}}</button></a>
+                    </td>
+                </tr>
+            
+            {% else %}
+            <tr>
+                <td colspan="7">Nenhum usuário cadastrado.</td>
+            </tr>
+            {% endfor %}
+            </table>
+        </div>
+        <div class="coluna-info">
+            <h3>posts</h3>
+              {%for post in posts%}
+                    <p>
+                        <a href="/excluirpost/{{post.idpost}}" onclick="return confirm('Confirma a exclusão?')"><button>✖</button></a>
+                        {{ post.idpost }} - {{ post.titulo }} - {{ (post.conteudo or '') | truncate(30) }}
+
+                    </p>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+
+{% endblock %}

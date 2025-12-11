@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+{% block conteudo %}
+<div class="perfil">
+    <img src="../static/uploads/{{foto}}" class="foto_perfil">
+    <h2>Olá,  {{session['user'] }}!</h2>
+    <hr>
+    <h3>Alterar dados:</h3>
+    <form action="/perfil" method="POST" enctype="multipart/form-data">
+        <label for="nome">Nome do usuário:</label>
+        <input type="text" name="nome" value="{{nome}}" required>
+        <label for="nome">User:</label>
+        <input type="text" name="user" value="{{user}}" required>
+        <label for="foto">Mudar Foto (PNG, JPG, GIF):</label>
+        <input type="file" name="foto" accept=".png, .jpg, .jpeg, .webp">
+        <a href="/usuario/novasenha"><button type="button">Alterar senha</button></a>
+        <button type="submit" class="btn-submit">Salvar Alterações</button>
+    </form>
+</div>
+
+{% endblock %}
