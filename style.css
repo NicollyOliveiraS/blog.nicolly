@@ -1,0 +1,340 @@
+/* ===================================
+   VARIÁVEIS (THEME)
+=================================== */
+:root {
+    --bg-main: #0D0D15;
+    --bg-card: #1A1A2E;
+    --bg-element: #252A40;
+
+    --text-main: #EAEAEA;
+    --text-muted: #A0A0C0;
+
+    --accent-purple: #7209B7;
+    --accent-blue: #4CC9F0;
+    --accent-error: #d11;
+
+    --radius: 10px;
+    --transition: 0.3s ease;
+}
+
+/* ===================================
+   RESET / BASE
+=================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    font-family: 'Trebuchet MS', Arial, sans-serif;
+    background-color: var(--bg-main);
+    color: var(--text-main);
+    display: flex;
+    flex-direction: column;
+}
+
+/* ===================================
+   HEADER (MOBILE FIRST)
+=================================== */
+header {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    background-color: #070710;
+    border-bottom: 2px solid var(--accent-purple);
+    z-index: 1000;
+}
+
+header .logo {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 10px;
+}
+
+header .logo img {
+    width: 60px;
+}
+
+header .logo h1 {
+    font-size: 1.4em;
+    color: var(--accent-purple);
+}
+
+header nav {
+    display: flex;
+    justify-content: center;
+    padding: 10px;
+}
+
+header nav button {
+    width: 90%;
+    padding: 10px;
+    border-radius: var(--radius);
+    border: none;
+    background-color: var(--accent-purple);
+    color: var(--text-main);
+    font-weight: bold;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+header nav button:hover {
+    background-color: var(--accent-blue);
+    color: #000;
+}
+
+/* espaço por causa do header */
+main {
+    padding: 140px 10px 80px;
+    flex: 1;
+}
+
+/* ===================================
+   LAYOUT PRINCIPAL
+=================================== */
+.inicio {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+/* Colunas viram cards no mobile */
+.coluna-esq,
+.coluna-dir,
+.centro {
+    background-color: var(--bg-card);
+    border-radius: var(--radius);
+    padding: 15px;
+}
+
+/* ===================================
+   FORM POST
+=================================== */
+.form-post {
+    background-color: var(--bg-element);
+    border-radius: var(--radius);
+    padding: 15px;
+    margin-bottom: 15px;
+}
+
+.form-post form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.form-post input,
+.form-post textarea {
+    width: 100%;
+    padding: 10px;
+    background-color: #111124;
+    border: 1px solid var(--accent-blue);
+    border-radius: var(--radius);
+    color: var(--text-main);
+}
+
+.form-post button {
+    padding: 10px;
+    background-color: var(--accent-purple);
+    border: none;
+    border-radius: var(--radius);
+    color: var(--text-main);
+    font-weight: bold;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.form-post button:hover {
+    background-color: var(--accent-blue);
+    color: #000;
+}
+
+/* ===================================
+   FEED
+=================================== */
+.feed {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.post {
+    background-color: var(--bg-element);
+    border-radius: var(--radius);
+    padding: 15px;
+    border: 1px solid var(--accent-purple);
+}
+
+.post h2 {
+    color: var(--accent-blue);
+    margin-bottom: 5px;
+}
+
+/* ===================================
+   LIKE / ACTIONS
+=================================== */
+.post-actions {
+    margin-top: 10px;
+}
+
+.like-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 6px 14px;
+    border-radius: 20px;
+    background-color: var(--bg-main);
+    border: 1px solid var(--text-muted);
+    color: var(--text-muted);
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.like-button:hover {
+    background-color: var(--accent-purple);
+    color: var(--text-main);
+}
+
+/* ===================================
+   LOGIN / CADASTRO / NOVA SENHA
+=================================== */
+#login,
+.cadastro,
+.novasenha {
+    min-height: 80vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.form-login,
+.cadastro form,
+.novasenha form {
+    width: 100%;
+    max-width: 420px;
+    background-color: #101218;
+    padding: 25px;
+    border-radius: var(--radius);
+    border: 2px solid var(--accent-purple);
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+input {
+    padding: 12px;
+    border-radius: var(--radius);
+}
+
+/* ===================================
+   PERFIL
+=================================== */
+.perfil {
+    background-color: var(--bg-card);
+    border-radius: var(--radius);
+    padding: 20px;
+    max-width: 800px;
+    margin: auto;
+}
+
+.foto-perfil {
+    width: 90px;
+    height: 90px;
+    border-radius: 50%;
+    display: block;
+    margin: auto;
+}
+
+/* ===================================
+   TABELAS (MOBILE)
+=================================== */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    display: block;
+    overflow-x: auto;
+}
+
+th, td {
+    padding: 8px;
+    border: 1px solid var(--bg-element);
+    font-size: 0.85em;
+}
+
+/* ===================================
+   FOOTER
+=================================== */
+footer {
+    position: fixed;
+    bottom: 0;
+    width: 100%;
+    background-color: #070710;
+    text-align: center;
+    padding: 8px;
+    font-size: 0.75em;
+}
+
+/* ===================================
+   TABLET (≥ 768px)
+=================================== */
+@media (min-width: 768px) {
+
+    header .logo {
+        flex-direction: row;
+    }
+
+    header .logo img {
+        width: 80px;
+    }
+
+    header .logo h1 {
+        font-size: 2em;
+        margin-left: 10px;
+    }
+
+    header nav {
+        position: absolute;
+        right: 20px;
+        top: 35%;
+    }
+
+    header nav button {
+        width: auto;
+        padding: 10px 20px;
+    }
+
+    .inicio {
+        flex-direction: row;
+    }
+
+    .coluna-esq,
+    .coluna-dir {
+        width: 20%;
+    }
+
+    .centro {
+        width: 60%;
+    }
+}
+
+/* ===================================
+   DESKTOP (≥ 1024px)
+=================================== */
+@media (min-width: 1024px) {
+
+    main {
+        padding: 160px 0 90px;
+    }
+
+    .inicio {
+        max-width: 1200px;
+        margin: auto;
+    }
+
+    .post {
+        padding: 20px;
+    }
+}

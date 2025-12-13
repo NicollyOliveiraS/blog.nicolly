@@ -251,28 +251,23 @@ def cadastro():
         usuario = usuario.lower()
         senha_hash = generate_password_hash(senha)
 
-        foto_usuario = "default.png" # Define a foto padrão inicialmente
+        foto_usuario = "default.png"
 
-        # 🚨 NOVA LÓGICA DE UPLOAD NO CADASTRO 🚨
         if 'foto' in request.files:
             file = request.files['foto']
-            
-            # Se um arquivo foi enviado E é permitido
+
             if file and allowed_file(file.filename):
-                # Gerar um nome de arquivo seguro. Usaremos o 'user' como parte do nome.
                 extensao = file.filename.rsplit('.', 1)[1].lower()
-                # Ex: "joaozinho_profile.png"
                 nome_seguro_foto = f"{usuario}_profile.{extensao}"
                 filename_safe = secure_filename(nome_seguro_foto)
                 file.save(os.path.join(app.config['UPLOAD_FOLDER'], filename_safe))
-                foto_usuario = filename_safe # Atualiza para o nome da foto enviada
+                foto_usuario = filename_safe
             elif file.filename != '':
-                # Se um arquivo foi enviado mas não é permitido
-                flash("Formato de imagem não permitido! Use PNG, JPG, JPEG ou GIF.")
+                flash("Formato de imagem não permitido!")
                 return redirect('/cadastro')
-        # 🚨 FIM DA NOVA LÓGICA 🚨
-        foto = "placeholder.jpg"
-        retorno = adicionar_usuario(nome, usuario, senha_hash, foto) # Passa a foto_usuario
+
+        # AGORA SIM: salva foto_usuario no banco!
+        retorno = adicionar_usuario(nome, usuario, senha_hash, foto_usuario)
 
         if isinstance(retorno, tuple):
             resultado, erro = retorno
@@ -287,9 +282,9 @@ def cadastro():
             if erro is not None and getattr(erro, 'errno', None) == 1062:
                 flash("Esse user já existe. Tente outro!")
             else:
-                flash("Erro ao cadastrar! Procure o suporte.")
+                flash("Erro ao cadastrar!")
             return redirect('/cadastro')
-           
+
 @app.route('/usuario/status/<int:idusuario>')
 def status_usuario(idusuario):
     if not session or "admin" not in session:
@@ -578,7 +573,8 @@ def perfil():
             session['nome'] = nome
             session['user'] = user
             if foto:
-                foto.save(f"static/uploads/{nome_foto}")
+                foto.save(caminho_completo)
+                session['foto'] = nome_foto
             flash("Dados alterados com sucesso!")
         else:
             flash("Erro ao alterar os dados!")
